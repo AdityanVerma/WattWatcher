@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LED Control</title>
+</head>
+<body>
+  <h1>LED Control</h1>
+  <p>Status: <span id="ledStatus">Loading...</span></p>
+
+  <button onclick="toggleLED('on')">Turn On</button>
+  <button onclick="toggleLED('off')">Turn Off</button>
+
+  <h3>Delay Time Control (in seconds):</h3>
+  <input type="number" id="delayTime" value="10">
+  <button onclick="setDelayTime()">Set Delay</button>
+
+  <script>
+    // Function to toggle LED state
+    function toggleLED(state) {
+      fetch(`/ledControl?state=${state}`)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('ledStatus').textContent = `LED is ${state}`;
+        });
+    }
+
+    // Function to set delay time
+    function setDelayTime() {
+      var delay = document.getElementById('delayTime').value;
+      // Implement AJAX to send delay to the server if required
+      console.log("Delay set to: " + delay + " seconds");
+    }
+  </script>
+</body>
+</html>

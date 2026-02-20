@@ -1,0 +1,43 @@
+<-------- YOLOv5 Nano -------->
+
+Language Using: Python
+
+LIBRARIES: –
+
+# Create a virtual environment (optional but recommended)
+python -m venv yolov5-env
+yolov5-env\Scripts\activate # On Command Prompt
+
+# Install necessary libraries
+pip install torch torchvision torchaudio  # For PyTorch
+pip install opencv-python matplotlib tqdm  # Other dependencies
+
+
+
+RESPOSITORY: –
+git clone https://github.com/ultralytics/yolov5.git
+cd yolov5
+pip install -r requirements.txt  # Install YOLOv5 requirements
+
+
+
+DOWNLOADING PRE-TRAINED WEIGHTS: – (in yolov5 directory)
+curl -L -o yolov5s.pt https://github.com/ultralytics/yolov5/releases/download/v6.0/yolov5s.pt
+
+DOWNLOADING COCO DATASET: – (in yolov5/dataset directory created by me)
+curl -L -o train2017.zip http://images.cocodataset.org/zips/train2017.zip
+curl -L -o val2017.zip http://images.cocodataset.org/zips/val2017.zip
+curl -L -o annotations_trainval2017.zip http://images.cocodataset.org/annotations/annotations_trainval2017.zip
+ 
+python convert_coco_to_yolo.py (put this script in yolov5 directory) [run this script under the yolov5-env]
+
+python train.py --data data/my_human.yaml --weights yolov5s.pt --epochs 50 [run this script under the yolov5-env in yolov5 directory]
+python train.py --data data/my_human.yaml --weights runs/train/exp2/weights/last.pt --resume [to resume training]
+
+python train.py --resume runs/train/exp/last.pt --device 0 --epochs 100
+
+
+
+RUNNING: –
+From Source File: python detect.py --weights yolov5s.pt --source <video-file-address>
+From Laptop's Web Camera: python detect.py --weights yolov5s.pt --source 0 --img 1280

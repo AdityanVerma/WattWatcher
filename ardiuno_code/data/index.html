@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Camera Stream</title>
+</head>
+<body>
+  <h1>Normal Stream</h1>
+  <video width="640" height="480" controls>
+    <source src="http://<ESP32_IP>/stream?type=normal" type="video/mp4">
+  </video>
+
+  <h1>AI Detected Stream</h1>
+  <video width="640" height="480" controls>
+    <source src="http://<ESP32_IP>/stream?type=ai" type="video/mp4">
+  </video>
+</body>
+</html>

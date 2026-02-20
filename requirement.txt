@@ -1,0 +1,7 @@
+flask
+flask-socketio
+requests
+
+# Create a virtual environment (optional but recommended)
+python -m venv project-env
+project-env\Scripts\activate

@@ -1,0 +1,15 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+}
+
+.status {
+    font-size: 24px;
+    color: green;
+}
+
+.error {
+    font-size: 18px;
+    color: red;
+}

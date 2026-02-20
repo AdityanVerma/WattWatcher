@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watt Watcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stream_style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header Section -->
+        <header>
+            <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="logo">
+            <h1>Watt Watcher</h1>
+            <div class="nav-buttons">
+                <button class="nav-button"><a href="#stream">Stream</a></button>
+                <button class="nav-button"><a href="#stream">Devices</a></button>
+            </div>
+        </header>
+
+        <!-- Main Content Section -->
+        <main id="stream">
+            <h3>Select a Video Stream</h2>
+                <!-- Dropdown for video selection -->
+                <select id="videoSelector" onchange="changePreview()">
+                    <option value="video1.mp4" data-preview="/video_feed_esp32" selected>ESP32-CAM Live Streaming
+                    </option>
+                    <option value="video2.mp4" data-preview="/ai_stream">ESP32-CAM Live Streaming with AI Detection
+                    </option>
+                </select>
+
+                <!-- Preview image (default hidden until selection) -->
+                <div class="video-preview">
+                    <!-- <img id="previewImage" src="" alt="Video Preview" width="640" height="480" style="display:none; border: 1px solid #2e4a5f;"> -->
+                    <img id="previewImage" src="" alt="Video Preview" width="800" height="600" style="display:none; border: 1px solid #2e4a5f;">
+                </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="foot">
+                &copy; All Rights Reserved to WattWatcher
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function changePreview() {
+            const videoSelector = document.getElementById('videoSelector');
+            const previewImage = document.getElementById('previewImage');
+
+            // Get selected video preview image URL from data attribute
+            const selectedPreview = videoSelector.options[videoSelector.selectedIndex].getAttribute('data-preview');
+
+            // Update the preview image
+            previewImage.src = selectedPreview;
+            previewImage.style.display = 'block'; // Show the preview image
+        }
+
+    </script>
+</body>
+
+</html>
